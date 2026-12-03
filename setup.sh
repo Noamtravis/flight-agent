@@ -13,9 +13,11 @@ command -v npm >/dev/null || { echo "✗ Node 18+ is required (brew install node
 
 echo "▶ backend ($PY)"
 cd backend
-[ -d .venv ] || "$PY" -m venv .venv
-.venv/bin/pip install -q --upgrade pip
-.venv/bin/pip install -q -r requirements.txt
+[ -x .venv/bin/python ] || "$PY" -m venv .venv
+# Some Homebrew Pythons create a venv without pip — bootstrap it if missing.
+.venv/bin/python -m pip --version >/dev/null 2>&1 || .venv/bin/python -m ensurepip --upgrade >/dev/null
+.venv/bin/python -m pip install -q --upgrade pip
+.venv/bin/python -m pip install -q -r requirements.txt
 [ -f .env ] || cp .env.example .env
 
 echo "▶ frontend"
