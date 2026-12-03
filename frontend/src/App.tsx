@@ -1,12 +1,14 @@
 import { useRef, useState } from "react";
 import { streamSearch } from "./api";
+import { Logo, Sparkle } from "./components/Logo";
+import { MagicLoader } from "./components/MagicLoader";
 import { ResultCard } from "./components/ResultCard";
 import { Trace } from "./components/Trace";
 import type { AgentEvent, ChatMessage, FlightPick } from "./types";
 
 const EXAMPLES = [
   "בנגקוק בפסח, שבוע וחצי, עד 4000 ש״ח, מקסימום עצירה אחת",
-  "London for a long weekend end of January, cheapest possible",
+  "London long weekend end of January, cheapest possible",
   "רומא לזוג, 5 לילות במרץ, טיסה בבוקר",
 ];
 
@@ -62,74 +64,119 @@ export default function App() {
     }
   }
 
-  const agentReplies = history.filter((m) => m.role === "assistant");
+  const started = history.length > 0;
+  const lastUser = history.findLast((m) => m.role === "user")?.content;
+  const lastAgent = history.at(-1)?.role === "assistant" ? history.at(-1)!.content : "";
+  const error = events.find((e): e is Extract<AgentEvent, { type: "error" }> => e.type === "error");
 
   return (
-    <div className="app">
-      <header>
+    <div className={`page ${started ? "started" : ""}`}>
+      <Backdrop />
+
+      <nav className="nav">
         <div className="brand">
-          <span className="logo">✈</span>
-          <div>
-            <h1>Flight Agent</h1>
-            <p>Tell it where and when. It searches live prices and picks the best 5.</p>
-          </div>
+          <Logo size={34} />
+          <span>Flight&nbsp;Agent</span>
         </div>
-        {mock !== null && <span className={`badge ${mock ? "mock" : "live"}`}>{mock ? "mock data" : "live prices"}</span>}
+        {mock !== null && (
+          <span className={`status ${mock ? "mock" : "live"}`}>
+            <span className="status-dot" />
+            {mock ? "Mock data" : "Live prices"}
+          </span>
+        )}
+      </nav>
+
+      <header className="hero">
+        <p className="eyebrow"><Sparkle size={12} /> AI flight agent</p>
+        <h1>
+          Where to <span className="grad">next?</span>
+        </h1>
+        <p className="sub">Say it like you'd tell a friend. The agent searches live fares, weighs every option, and hands you the best five.</p>
+
+        <form
+          className="ask"
+          onSubmit={(e) => {
+            e.preventDefault();
+            send(input);
+          }}
+        >
+          <textarea
+            dir="auto"
+            rows={1}
+            value={input}
+            placeholder="לאן ומתי? למשל: אתונה לסופ״ש ארוך באפריל, בלי טיסות לילה"
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                send(input);
+              }
+            }}
+          />
+          {running ? (
+            <button type="button" className="btn ghost" onClick={() => abortRef.current?.abort()}>Stop</button>
+          ) : (
+            <button type="submit" className="btn" disabled={!input.trim()}>
+              Find flights <Sparkle size={12} />
+            </button>
+          )}
+        </form>
+
+        {!started && (
+          <div className="examples">
+            {EXAMPLES.map((ex) => (
+              <button key={ex} dir="auto" onClick={() => send(ex)}>{ex}</button>
+            ))}
+          </div>
+        )}
       </header>
 
-      <form
-        className="ask"
-        onSubmit={(e) => {
-          e.preventDefault();
-          send(input);
-        }}
-      >
-        <textarea
-          dir="auto"
-          rows={2}
-          value={input}
-          placeholder="לאן ומתי? למשל: אתונה לסופ״ש ארוך באפריל, בלי טיסות לילה"
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              send(input);
-            }
-          }}
-        />
-        {running ? (
-          <button type="button" className="stop" onClick={() => abortRef.current?.abort()}>Stop</button>
-        ) : (
-          <button type="submit" disabled={!input.trim()}>Search</button>
-        )}
-      </form>
+      {started && (
+        <main className="board">
+          <section className="results">
+            {lastUser && <p className="you" dir="auto">“{lastUser}”</p>}
 
-      {history.length === 0 && (
-        <div className="examples">
-          {EXAMPLES.map((ex) => (
-            <button key={ex} dir="auto" onClick={() => send(ex)}>{ex}</button>
-          ))}
-        </div>
+            {running && picks.length === 0 && <MagicLoader events={events} />}
+
+            {!running && lastAgent && picks.length === 0 && (
+              <div className="bubble" dir="auto">
+                <Logo size={26} />
+                <p>{lastAgent}</p>
+              </div>
+            )}
+
+            {!running && error && picks.length === 0 && (
+              <div className="bubble error" dir="auto"><p>{error.message}</p></div>
+            )}
+
+            {summary && <p className="summary" dir="auto">{summary}</p>}
+            <div className="cards">
+              {picks.map((p, i) => <ResultCard key={p.id} pick={p} rank={i} />)}
+            </div>
+          </section>
+
+          <Trace events={events} running={running} />
+        </main>
       )}
 
-      <main>
-        <section className="results">
-          {history[0] && <p className="you" dir="auto">“{history.findLast((m) => m.role === "user")?.content}”</p>}
+      <footer className="foot">
+        Built with the Claude Agent SDK · prices via Google Flights
+      </footer>
+    </div>
+  );
+}
 
-          {agentReplies.length > 0 && picks.length === 0 && !running && (
-            <div className="bubble" dir="auto">{agentReplies.at(-1)!.content}</div>
-          )}
-
-          {running && picks.length === 0 && <div className="skeletons">{[0, 1, 2].map((i) => <div key={i} className="skeleton" />)}</div>}
-
-          {summary && <p className="summary" dir="auto">{summary}</p>}
-          <div className="cards">
-            {picks.map((p, i) => <ResultCard key={p.id} pick={p} rank={i} />)}
-          </div>
-        </section>
-
-        {history.length > 0 && <Trace events={events} running={running} />}
-      </main>
+/** Soft animated gradient blobs + a few floating sparkles behind everything. */
+function Backdrop() {
+  return (
+    <div className="backdrop" aria-hidden>
+      <div className="blob b1" />
+      <div className="blob b2" />
+      <div className="blob b3" />
+      <div className="grid" />
+      {[...Array(10)].map((_, i) => (
+        <Sparkle key={i} className={`float f${i}`} size={6 + (i % 4) * 3} />
+      ))}
     </div>
   );
 }

@@ -115,10 +115,11 @@ async def _scripted_demo(session: Session, queue: asyncio.Queue) -> None:
         ("rank_flights", {"weights": {"price": 0.6, "duration": 0.3, "stops": 0.1}, "top_n": 10}),
     ]
     t0 = time.time()
+    await asyncio.sleep(1.4)  # "understanding" the request
     ranked: list[dict[str, Any]] = []
     for name, args in plan:
         await queue.put({"type": "tool_call", "tool": name, "input": args})
-        await asyncio.sleep(0.6)
+        await asyncio.sleep(0.9)
         res = await tools[name](args)
         if name == "rank_flights":
             ranked = json.loads(res["content"][0]["text"])
@@ -139,6 +140,7 @@ async def _scripted_demo(session: Session, queue: asyncio.Queue) -> None:
               "reason": f"{r['price']}, {r['duration_h']}h total, {r['stops']} stop(s) via {', '.join(r['via']) or 'direct'}."}
              for i, r in enumerate(top)]
     await queue.put({"type": "tool_call", "tool": "present_top_options", "input": {}})
+    await asyncio.sleep(1.0)
     await tools["present_top_options"]({"summary": "Demo run (scripted, mock data): Tel Aviv → Bangkok, 10 nights.", "options": picks})
     await queue.put({"type": "done", "ok": True, "cost_usd": 0.0, "duration_ms": int((time.time() - t0) * 1000),
                      "turns": 3, "searches": session.searches_used})

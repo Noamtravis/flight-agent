@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Plus Jakarta Sans, Inter, Segoe UI, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D1447"/>
+      <stop offset="1" stop-color="#070B2E"/>
+    </linearGradient>
+    <linearGradient id="grad" x1="0" x2="1">
+      <stop offset="0" stop-color="#2E6BFF"/>
+      <stop offset="0.5" stop-color="#7B5CFF"/>
+      <stop offset="1" stop-color="#FF5FA8"/>
+    </linearGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2E6BFF" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#2E6BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowP" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FF5FA8" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#FF5FA8" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#A9C4FF"/>
+    </marker>
+    <marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FF8EC4"/>
+    </marker>
+    <style>
+      .box { fill: rgba(255,255,255,.06); stroke: rgba(255,255,255,.16); stroke-width: 1.5; }
+      .white { fill: #FFFFFF; }
+      .h { fill: #FFFFFF; font-weight: 800; font-size: 19px; }
+      .h-ink { fill: #0B1033; font-weight: 800; font-size: 17px; }
+      .t { fill: #A9C4FF; font-size: 13.5px; }
+      .t-ink { fill: #5B6390; font-size: 13px; }
+      .mono { font-family: JetBrains Mono, SFMono-Regular, Menlo, monospace; }
+      .lbl { fill: #A9C4FF; font-size: 12.5px; font-weight: 600; }
+      .lblP { fill: #FF8EC4; font-size: 12.5px; font-weight: 600; }
+      .tag { fill: #FF8EC4; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+      .edge { stroke: #A9C4FF; stroke-width: 2; fill: none; }
+      .edgeP { stroke: #FF8EC4; stroke-width: 2; fill: none; stroke-dasharray: 6 6; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" rx="28" fill="url(#bg)"/>
+  <circle cx="160" cy="120" r="260" fill="url(#glowB)"/>
+  <circle cx="1080" cy="640" r="280" fill="url(#glowP)"/>
+
+  <!-- title -->
+  <text x="48" y="64" class="h" font-size="26">Flight Agent — architecture</text>
+  <text x="48" y="92" class="t">Free text in → live fares searched in parallel → deterministic ranking → top 5 out, streamed live.</text>
+
+  <!-- USER / UI -->
+  <rect x="48" y="150" width="250" height="150" rx="20" class="box"/>
+  <text x="70" y="180" class="tag">BROWSER</text>
+  <text x="70" y="208" class="h">React UI</text>
+  <text x="70" y="234" class="t">Vite · TypeScript</text>
+  <text x="70" y="256" class="t">Magic loader · result cards</text>
+  <text x="70" y="278" class="t">Live agent trace</text>
+
+  <!-- API -->
+  <rect x="380" y="150" width="250" height="150" rx="20" class="box"/>
+  <text x="402" y="180" class="tag">SERVER</text>
+  <text x="402" y="208" class="h">FastAPI</text>
+  <text x="402" y="234" class="t mono">POST /api/search</text>
+  <text x="402" y="256" class="t">Streams events as SSE</text>
+  <text x="402" y="278" class="t">Serves the built UI</text>
+
+  <!-- UI <-> API edges -->
+  <path d="M298 200 H372" class="edge" marker-end="url(#arr)"/>
+  <text x="304" y="190" class="lbl">messages</text>
+  <path d="M380 250 H306" class="edgeP" marker-end="url(#arrP)"/>
+  <text x="309" y="272" class="lblP">SSE events</text>
+
+  <!-- AGENT (big gradient-bordered card) -->
+  <rect x="712" y="130" width="440" height="190" rx="22" fill="#FFFFFF"/>
+  <rect x="712" y="130" width="440" height="190" rx="22" fill="none" stroke="url(#grad)" stroke-width="3"/>
+  <text x="738" y="162" class="tag" fill="#D6247A">ORCHESTRATOR</text>
+  <text x="738" y="190" class="h-ink" font-size="20">Claude agent (Agent SDK loop)</text>
+  <text x="738" y="216" class="t-ink">System prompt: parse intent → plan dates &amp; airports</text>
+  <text x="738" y="238" class="t-ink">Chooses ranking weights from the user's priorities</text>
+  <text x="738" y="260" class="t-ink">Writes one-line reasons in the user's language</text>
+  <text x="738" y="290" class="t-ink mono" font-size="12">tools=[] · allowlist · dontAsk · turn &amp; $ caps</text>
+
+  <path d="M630 225 H704" class="edge" marker-end="url(#arr)"/>
+  <text x="638" y="215" class="lbl">run_agent()</text>
+
+  <!-- MCP server container -->
+  <rect x="48" y="380" width="1104" height="210" rx="22" fill="rgba(46,107,255,.08)" stroke="rgba(169,196,255,.35)" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <text x="72" y="412" class="tag" fill="#A9C4FF">IN-PROCESS MCP SERVER · ONE PER REQUEST · CLOSES OVER A SESSION</text>
+
+  <!-- tool 1 -->
+  <rect x="72" y="432" width="330" height="134" rx="18" class="box"/>
+  <circle cx="98" cy="462" r="13" fill="#2E6BFF"/><text x="98" y="467" text-anchor="middle" class="white" font-weight="800" font-size="13">1</text>
+  <text x="120" y="468" class="h mono" font-size="16">search_flights</text>
+  <text x="94" y="498" class="t">All date combos in one call, run with</text>
+  <text x="94" y="518" class="t">asyncio.gather · semaphore · TTL cache</text>
+  <text x="94" y="538" class="t">Search budget per request · dedupe</text>
+
+  <!-- tool 2 -->
+  <rect x="435" y="432" width="330" height="134" rx="18" class="box"/>
+  <circle cx="461" cy="462" r="13" fill="#7B5CFF"/><text x="461" y="467" text-anchor="middle" class="white" font-weight="800" font-size="13">2</text>
+  <text x="483" y="468" class="h mono" font-size="16">rank_flights</text>
+  <text x="457" y="498" class="t">Model picks weights, code does math:</text>
+  <text x="457" y="518" class="t">normalised price · duration · stops ·</text>
+  <text x="457" y="538" class="t">departure window + hard filters</text>
+
+  <!-- tool 3 -->
+  <rect x="798" y="432" width="330" height="134" rx="18" class="box"/>
+  <circle cx="824" cy="462" r="13" fill="#FF5FA8"/><text x="824" y="467" text-anchor="middle" class="white" font-weight="800" font-size="13">3</text>
+  <text x="846" y="468" class="h mono" font-size="16">present_top_options</text>
+  <text x="820" y="498" class="t">Typed final output: ≤5 ids + reasons</text>
+  <text x="820" y="518" class="t">Unknown ids rejected → no invented</text>
+  <text x="820" y="538" class="t">flights · emits the "results" event</text>
+
+  <!-- agent -> tools -->
+  <path d="M932 320 V372" class="edge" marker-end="url(#arr)"/>
+  <text x="942" y="352" class="lbl">tool calls</text>
+
+  <!-- tool events back to API -->
+  <path d="M260 432 C 260 380, 505 360, 505 308" class="edgeP" marker-end="url(#arrP)"/>
+  <text x="300" y="362" class="lblP">progress events (queue)</text>
+
+  <!-- external -->
+  <rect x="72" y="640" width="330" height="86" rx="18" fill="#FFFFFF"/>
+  <text x="94" y="672" class="h-ink">SerpApi · Google Flights</text>
+  <text x="94" y="698" class="t-ink">Live fares (or mock / demo mode)</text>
+  <path d="M237 566 V632" class="edge" marker-end="url(#arr)"/>
+
+  <rect x="435" y="640" width="330" height="86" rx="18" class="box"/>
+  <text x="457" y="672" class="h">logs/&lt;request&gt;.jsonl</text>
+  <text x="457" y="698" class="t">Every event, for replay &amp; debugging</text>
+
+  <rect x="798" y="640" width="330" height="86" rx="18" class="box"/>
+  <text x="820" y="672" class="h">Claude API</text>
+  <text x="820" y="698" class="t">API key or subscription token</text>
+  <path d="M1152 225 H1176 V683 H1136" class="edge" marker-end="url(#arr)"/>
+  <text x="1168" y="455" class="lbl" transform="rotate(90 1168 455)" text-anchor="middle">model calls</text>
+
+  <!-- sparkles -->
+  <path transform="translate(1110 70) scale(.9)" d="M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z" fill="#FF8EC4"/>
+  <path transform="translate(1080 100) scale(.5)" d="M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z" fill="#A9C4FF"/>
+  <path transform="translate(660 610) scale(.55)" d="M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z" fill="#FFFFFF" opacity=".7"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5ZGY3YWQ0NS1mOWQwLTQ4ZDQtOGE1NC1jYjEzNWMyNjRhMWMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLDwPCF/58Mlo9osDCQLG2AAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplNWU0NWM4MS03NDJkLTRhMWYtOWJhMy04NzM2NzgzZjJhOGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoBnAYWko9YK72Lkj5kVrBZQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpNvMtNKTi7rENiWESjwmZiZkrIpsjmE3tMbXVbcMlnOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaK6OLP2wmJvLfGhc3WAG/r4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIORPSVu4D8GQ0BBYkDr2ZntjhTo4vdt3hOM4zvO2YpTrZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSAuZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjlkZjdhZDQ1LWY5ZDAtNDhkNC04YTU0LWNiMTM1YzI2NGExYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmNjZmE4ZDE2LTA3M2EtNGI0NC04ZDJmLTJhNGM4OGI5OWY1YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCk28y00pOLusQ2JYRKPCZmJmSsimyOYTe0xtdVtwyWc6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggqA4zvkUXE6sKKZ/kNibrZjyzicXlLktCiFmMT9fL84WiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg4NXsyhxEDaNryf6Pb3b3b2stGg67/1kARPv7b3TeUT10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCEePLDRQtThPvIbvPvFVBONGsV/2p74ihfG1V23zEYEGiPnsF1MZ959cO+0vlejMo1EcIpeEVRTBLXfW2dB1r8=</c2pa:manifest></metadata></svg>
