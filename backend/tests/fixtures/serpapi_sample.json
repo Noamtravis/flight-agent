@@ -1,0 +1,70 @@
+{
+  "search_metadata": {
+    "status": "Success",
+    "google_flights_url": "https://www.google.com/travel/flights?hl=en&gl=us&curr=ILS&tfs=example"
+  },
+  "best_flights": [
+    {
+      "flights": [
+        {
+          "departure_airport": {"name": "Ben Gurion Airport", "id": "TLV", "time": "2027-04-20 15:05"},
+          "arrival_airport": {"name": "Dubai International Airport", "id": "DXB", "time": "2027-04-20 19:20"},
+          "duration": 195, "airline": "Emirates", "flight_number": "EK 932"
+        },
+        {
+          "departure_airport": {"name": "Dubai International Airport", "id": "DXB", "time": "2027-04-20 21:40"},
+          "arrival_airport": {"name": "Suvarnabhumi Airport", "id": "BKK", "time": "2027-04-21 07:00"},
+          "duration": 380, "airline": "Emirates", "flight_number": "EK 384"
+        }
+      ],
+      "layovers": [{"duration": 140, "name": "Dubai International Airport", "id": "DXB"}],
+      "total_duration": 715,
+      "price": 3120,
+      "type": "Round trip",
+      "departure_token": "abc"
+    }
+  ],
+  "other_flights": [
+    {
+      "flights": [
+        {
+          "departure_airport": {"name": "Ben Gurion Airport", "id": "TLV", "time": "2027-04-20 23:30"},
+          "arrival_airport": {"name": "Suvarnabhumi Airport", "id": "BKK", "time": "2027-04-21 13:10"},
+          "duration": 640, "airline": "El Al", "flight_number": "LY 81"
+        }
+      ],
+      "total_duration": 640,
+      "price": 4380,
+      "type": "Round trip"
+    },
+    {
+      "flights": [
+        {
+          "departure_airport": {"name": "Ben Gurion Airport", "id": "TLV", "time": "2027-04-20 06:10"},
+          "arrival_airport": {"name": "Istanbul Airport", "id": "IST", "time": "2027-04-20 08:15"},
+          "duration": 125, "airline": "Turkish Airlines", "flight_number": "TK 785"
+        },
+        {
+          "departure_airport": {"name": "Istanbul Airport", "id": "IST", "time": "2027-04-20 13:50"},
+          "arrival_airport": {"name": "Suvarnabhumi Airport", "id": "BKK", "time": "2027-04-21 03:35"},
+          "duration": 585, "airline": "Turkish Airlines", "flight_number": "TK 68"
+        }
+      ],
+      "layovers": [{"duration": 335, "name": "Istanbul Airport", "id": "IST"}],
+      "total_duration": 1045,
+      "price": 2790,
+      "type": "Round trip"
+    },
+    {
+      "flights": [
+        {
+          "departure_airport": {"name": "Ben Gurion Airport", "id": "TLV", "time": "2027-04-20 10:00"},
+          "arrival_airport": {"name": "Suvarnabhumi Airport", "id": "BKK", "time": "2027-04-20 23:00"},
+          "duration": 600, "airline": "Unknown", "flight_number": "XX 1"
+        }
+      ],
+      "total_duration": 600,
+      "type": "Round trip"
+    }
+  ]
+}
